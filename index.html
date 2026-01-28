@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAPHIC LAUNDRY</title>
+    <link rel="icon" type="image/png" href="images/Closet Final/Cult Classic.png">
+    <style>
+        /* Font Declarations */
+        @font-face {
+            font-family: 'Söhne Mono';
+            src: url('fonts/SohneMono-Extraleicht.woff2') format('wo vff2'),
+                 url('fonts/SohneMono-Extraleicht.woff') format('woff');
+            font-weight: 200;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Söhne Mono';
+            src: url('fonts/SohneMono-Leicht.woff2') format('woff2'),
+                 url('fonts/SohneMono-Leicht.woff') format('woff');
+            font-weight: 300;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Söhne Mono';
+            src: url('fonts/SohneMono-Buch.woff2') format('woff2'),
+                 url('fonts/SohneMono-Buch.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Söhne Mono', monospace;
+            font-weight: 200;
+            font-size: 8pt;
+            background-color: white;
+            line-height: 1.2;
+        }
+
+        /* Layout Components */
+        .header {
+            width: 100%;
+            height: 5vh;
+            background-color: white;
+            border-bottom: 0.5px solid #000000;
+            display: flex;
+            align-items: center;
+            padding: 0 max(20px, 2vw);
+        }
+
+        .project-title-main {
+            font-size: 10pt;
+            font-weight: 500;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            height: 105vh;
+            width: 100%;
+            background-color: white;
+            overflow: hidden;
+        }
+
+        .column {
+            height: 100%;
+            overflow: hidden;
+            padding: clamp(10px, 1.5vw, 30px);
+            background-color: white;
+        }
+
+        /* Left column */
+        .left-column {
+            width: 40%;
+            position: relative;
+            padding-bottom: 0; /* Remove bottom padding */
+            overflow: visible;
+            padding: 0; /* Remove all padding */
+            display: flex; /* Add this */
+            flex-direction: column; /* Add this */
+        }
+
+        .horizontal-scroll-content {
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            align-items: center;
+            padding: 0;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            height: 70vh;
+            align-items: center;
+            scroll-snap-type: x mandatory;
+            -ms-overflow-style: none;  /* Hide scrollbar for IE and Edge */
+            scrollbar-width: none;  /* Hide scrollbar for Firefox */
+        }
+
+        .project-item {
+            flex: 0 0 auto;
+            width: 600px;
+            height: 600px;
+            margin-right: 0; /* Remove right margin */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .project-image {
+            width: 600px;
+            height: 600px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Adjust button container position */
+        .button-container {
+            position: absolute;
+            bottom: 25%;
+            left: 0;
+            width: 100%;
+            display: flex;
+            border-top: 0.5px solid #000000;
+            border-bottom: 0.5px solid #000000;
+        }
+
+        .random-image-button,
+        .see-all-button {
+            flex: 1;
+            padding: 10px;
+            background-color: white;
+            cursor: pointer;
+            font-family: 'Söhne Mono', monospace;
+            font-size: 10pt;
+            font-weight: 500;
+            border: none;
+        }
+
+        .random-image-button {
+            border-right: 0.5px solid #000000;
+        }
+
+ /* Adjust instruction box */
+        .instruction-box {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            background-color: white;
+            border-top: 0px solid #000000;
+            padding: 15px 0;
+        }
+
+        .instruction-box h3 {
+            font-size: 10pt;
+            font-weight: 400;
+            margin-bottom: 10px;
+            padding: 0 15px;
+        }
+
+        .instruction-box p {
+            font-size: 10pt;
+            font-weight: 300;
+            line-height: 1.2;
+            padding: 0 15px;
+            padding-right: 10px;
+        }
+
+       .scroll-arrows {
+            position: absolute;
+            bottom: calc(25% + 60px); /* Position it above the button container */
+            left: 0;
+            right: 0;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            z-index: 10;
+        }
+
+        .scroll-line-container {
+            display: flex;
+            align-items: center;
+            width: 100px;
+            padding: 0 10px;
+        }
+
+        .scroll-line {
+            height: 0.5px;
+            background-color: #000000;
+            width: 100%;
+            position: relative;
+        }
+
+        .scroll-arrow-left, .scroll-arrow-right {
+            position: absolute;
+            top: 50%;
+            font-size: 10pt;
+            cursor: pointer;
+            color: #000000;
+        }
+
+        .scroll-arrow-left {
+            left: -2px;
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        .scroll-arrow-right {
+            right: -2px;
+            transform: translateY(-50%) rotate(-90deg);
+        }
+
+
+        /* Middle Column Styles */
+        .middle-column {
+            width: 30%;
+            background-color: white;
+            border-left: 0.5px solid #000000;
+            height: 100%; /* Ensure full height */
+            padding: 0; /* Remove any padding */
+            overflow: hidden; /* Add this */
+        }
+
+        .vertical-scroll-content {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-right: 0;
+            width: 100%;
+            padding-bottom: 150px; /* Add padding at bottom to show all content */
+        }
+
+        .vertical-scroll-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Dropdown Styles */
+
+        /* Dropdown Styles */
+        .dropdown {
+            margin-bottom: 5px;
+            border-bottom: 0.5px solid #000000;
+            padding: 0;
+            width: 100%;
+        }
+
+        .dropdown-header {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            cursor: pointer;
+            font-size: 10pt;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .dropdown-header span {
+            margin: 0;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .dropdown-icon {
+            font-size: 10pt;
+            transition: transform 0.3s ease;
+            margin-left: auto;
+            padding-right: 15px;
+        }
+
+        .dropdown-content {
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+            padding: 0;
+            font-size: 10pt;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dropdown.active .dropdown-content {
+            height: auto;
+        }
+
+        .dropdown.active .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content .image-grid {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 20px;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        .dropdown-content .image-grid img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            transform: scale(1);
+        }
+
+        .dropdown.active .image-grid img {
+            transform: scale(1.1);
+        }
+
+        .dropdown.active .image-grid img:hover {
+            transform: scale(1.15);
+            z-index: 1;
+        }
+
+        .view-all-looks {
+            width: 100%;
+            height: 40px;
+            border-bottom: 0.5px solid #000000;
+            display: flex;
+            align-items: center;
+            background: white;
+        }
+
+        .view-all-looks-button {
+            width: 100%;
+            height: 100%;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Söhne Mono', monospace;
+            font-weight: 500;
+            font-size: 10pt;
+            padding: 0 15px;
+            text-align: center; /* Changed from left to center */
+            display: flex; /* Added */
+            justify-content: center; /* Added */
+            align-items: center; /* Added */
+        }
+
+        .view-all-looks-button:hover {
+            opacity: 0.7;
+        }
+
+        /* Add styles for the new popup */
+        .looks-gallery {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px; /* Add consistent padding to the gallery container */
+
+        }
+
+        .looks-gallery.active {
+            display: block;
+        }
+
+        .looks-gallery-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .looks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            column-gap: 30px; /* Horizontal gap between columns */
+            row-gap: 60px; /* Increased vertical gap between rows - adjust this value as needed */
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .look-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .look-item img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            margin-top: 15px;
+        }
+
+        .look-item h3 {
+            margin-top: 10px;
+            font-size: 10pt;
+            font-weight: 400;
+        }
+
+        .looks-gallery-tags {
+            display: flex;
+            justify-content: stretch;
+            border: 0.5px solid #000000;
+            position: fixed;
+            top: 50px;
+            left: 20px;
+            background: white;
+            z-index: 2001;
+            transition: opacity 0.3s ease;
+            height: 40px;
+            width: calc(100% - 40px - 40px); /* Subtract both side paddings */
+            margin: 0 20px; /* Add margin to match grid */
+        }
+
+        .looks-gallery-tags.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .looks-grid {
+            padding-top: 100px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .looks-gallery-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2002;
+        }
+
+        .back-to-top-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px;
+            background: white;
+            border: 0.5px solid #000000;
+            font-family: 'Söhne Mono', monospace;
+            font-size: 10pt;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .back-to-top-button:hover {
+            opacity: 0.7;
+        }
+
+        .looks-tag-button {
+            background: none;
+            border: 0.5px solid #000000;
+            cursor: pointer;
+            font-family: 'Söhne Mono', monospace;
+            font-weight: 500;
+            font-size: 10pt;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+            padding: 10px 0;
+            flex: 1;
+            text-align: center;
+        }
+
+        .looks-tag-button:last-child {
+            border-right: none;
+        }
+
+        .looks-tag-button:hover {
+            opacity: 0.7;
+        }
+
+        .looks-tag-button.active {
+            opacity: 1;
+        }
+
+                /* Tag Filter Styles */
+        .tag-filter {
+            display: flex;
+            justify-content: space-between;
+            padding: 0;  /* Remove padding */
+            border-bottom: 0.5px solid #000000;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            height: 40px;
+            width: 100%;
+        }
+
+        .tag-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Söhne Mono', monospace;
+            font-weight: 500;
+            font-size: 10pt;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            width: 20%; /* Since there are 5 buttons, each takes 20% */
+            padding: 0; /* Remove padding */
+        }
+
+        .tag-button:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 40px;
+            width: 0.5px;
+            background-color: #000000;
+        }
+
+        .tag-button.active {
+            opacity: 1;
+        }
+        
+        .dropdown {
+            display: none; /* Hide by default */
+        }
+
+        .dropdown.visible {
+            display: block;
+        }
+
+        /* For tag buttons */
+        .tag-button:hover {
+            opacity: 1;
+        }
+
+        /* For See All and Surprise Me buttons */
+        .random-image-button:hover,
+        .see-all-button:hover {
+            opacity: 0.7;
+        }
+
+        /* For View All Looks button */
+        .view-all-looks-button:hover {
+            opacity: 0.7;
+        }
+
+        /* For dropdown headers */
+        .dropdown-header:hover {
+            opacity: 0.7;
+        }
+
+                /* Right Column Styles */
+        .right-column {
+            width: 30%;
+            background-color: white;
+            position: relative;
+            border-left: 0.5px solid #000000;
+            padding: 0;
+            overflow: hidden;
+            height: 100%; /* Ensure full height */
+        }
+
+        .auto-scroll-content {
+            height: 100%;
+            overflow-y: hidden;
+            overflow-x: hidden;
+            padding: 0px;
+            font-size: 10pt;
+            position: relative; /* Add this */
+            position: relative;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        .auto-scroll-content::-webkit-scrollbar {
+            display: none;  /* Chrome, Safari and Opera */
+        }
+
+        .auto-scroll-content:hover {
+            overflow-y: auto;
+        }
+
+        .content-wrapper {
+            position: relative;
+        }
+
+        .content-wrapper.clone {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+        }
+
+        .content-block {
+            margin: 0;
+            padding: 10px 0;
+            border-bottom: 0.5px solid #000000;
+            width: 100%;
+        }
+
+        .content-block h2 {
+            margin-bottom: 10px;
+            font-size: 10pt;
+            font-weight: 400;
+            padding: 0 15px;
+        }
+
+        .content-block p {
+            margin-bottom: 10px;
+            line-height: 1.2;
+            font-size: 10pt;
+            font-weight: 300;
+            padding: 0 15px;
+        }
+        /* Add this to create seamless loop effect */
+        .content-block:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Add this to create space for looping */
+        .scroll-spacer {
+            height: none; /
+        }
+
+        /* Popup Gallery Styles */
+        .popup-gallery {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .popup-gallery.active {
+            display: block;
+        }
+
+        .popup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .popup-grid img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .popup-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Image Popup Styles */
+        .image-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .image-popup.active {
+            display: flex;
+        }
+
+        .image-popup img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .image-popup-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .image-popup-subtext {
+            color: #000;
+            font-size: 10pt;
+            font-weight: 300;
+            font-style: italic;
+            text-align: center;
+            max-width: 80%;
+            margin-top: 20px
+        }
+
+        .back-to-top-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.8); /* 0.8 for slight transparency */
+            border: 0.5px solid rgba(0, 0, 0, 0.3); /* Make border slightly transparent too */
+            font-family: 'Söhne Mono', monospace;
+            font-size: 10pt;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .back-to-top-button:hover {
+            opacity: 0.7;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .header {
+                height: clamp(50px, 9vh, 70px);
+            }
+
+            .container {
+                height: calc(100vh - clamp(50px, 9vh, 70px));
+                flex-direction: column;
+            }
+
+            .column {
+                width: 100% !important;
+            }
+
+            .left-column {
+                height: 50%;
+                padding-bottom: clamp(60px, 18%, 100px);
+            }
+
+            .horizontal-scroll-content {
+                height: calc(100% - clamp(60px, 18%, 100px));
+            }
+
+            .instruction-box {
+                height: clamp(60px, 18%, 100px);
+            }
+
+            .middle-column, 
+            .right-column {
+                height: 25%;
+                border: none;
+                border-top: 1px solid #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 class="project-title-main">GRAPHIC LAUNDRY</h1>
+    </header>
+
+    <div class="container">
+        <!-- Left column with horizontal scroll -->
+        <div class="column left-column">
+            <div class="horizontal-scroll-content">
+                <!-- All images in order -->
+                <div class="project-item" data-image="Skulls">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Supreme Skill.png');"></div>
+                </div>
+                <div class="project-item" data-image="ProtectDolls">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Protect the Dolls.png');"></div>
+                </div>
+                <div class="project-item" data-image="CultClassic">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Cult Classic.png');"></div>
+                </div>
+                <div class="project-item" data-image="Dump">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Dump.png');"></div>
+                </div>
+                <div class="project-item" data-image="Irish">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Irish.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Paris Balenciaga.png');"></div>
+                </div>
+                <div class="project-item" data-image="Girls Heart">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Girls Heart.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Gay.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Horny.png');"></div>
+                </div>
+                <div class="project-item" data-image="Twin">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Twin.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Speed Hunters.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Boygenuis.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Tank Top.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Bob Marley.png');"></div>
+                </div>
+                <div class="project-item" data-image="Retired">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Retired.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Beyonce.png');"></div>
+                </div>
+                <div class="project-item" data-image="Vote">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Vote.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Greatful Dead.png');"></div>
+                </div>
+                <div class="project-item" data-image="Star">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Star.png');"></div>
+                </div>
+                <div class="project-item" data-image="WorkingClassHero">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Working Class Hero.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Tattoo.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Betty Boop Car.png');"></div>
+                </div>
+                <div class="project-item" data-image="God">
+                    <div class="project-image" style="background-image: url('images/Closet Final/God.png');"></div>
+                </div>
+                <div class="project-item" data-image="Feminists">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Feminists.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Paul Frank.png');"></div>
+                </div>
+                <div class="project-item" data-image="New York">
+                    <div class="project-image" style="background-image: url('images/Closet Final/New York City 1.png');"></div>
+                </div>
+                <div class="project-item" data-image="Taylor">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Taylor.png');"></div>
+                </div>
+                <div class="project-item" data-image="Think">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Think.png');"></div>
+                </div>
+                <div class="project-item" data-image="JUSTIN">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Justin.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Online Ceramics.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/NY or Nowhere.png');"></div>
+                </div>
+                <div class="project-item" data-image="Madonna">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Madonna.png');"></div>
+                </div>
+                <div class="project-item" data-image="NY">
+                    <div class="project-image" style="background-image: url('images/Closet Final/I heart NY.png');"></div>
+                </div>
+                <div class="project-item" data-image="JdoreDior">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Jdore Dior.png');"></div>
+                </div>
+                <div class="project-item" data-image="ActUp">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Act Up.png');"></div>
+                </div>
+                <div class="project-item" data-image="IToldYa">
+                    <div class="project-image" style="background-image: url('images/Closet Final/I Told Ya.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Blame Man.png');"></div>
+                </div>
+                <div class="project-item" data-image="Pop">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Pop.png');"></div>
+                </div>
+                <div class="project-item" data-image="Mick">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Mick.png')"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Diva.png');"></div>
+                </div>
+                <div class="project-item" data-image="BeyonceProblem">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Beyonce Problem.png');"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Juicy.png');"></div>
+                </div>
+                <div class="project-item" data-image="Compassionate">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Compassionate.png');"></div>
+                </div>
+                <div class="project-item" data-image="Racist">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Racist.png')"></div>
+                </div>
+                <div class="project-item" data-image="Misfits">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Misfits.png')"></div>
+                </div>
+                <div class="project-item" data-image="Gaga">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Gaga.png')"></div>
+                </div>
+                <div class="project-item" data-image="Money ACDC">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Money ACDC.png')"></div>
+                </div>
+                <div class="project-item" data-image="Statues">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Statues.png');"></div>
+                </div>
+                <div class="project-item" data-image="Jesus">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Jesus.png')"></div>
+                </div>
+                <div class="project-item" data-image="Stormy">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Stormy.png')"></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Dior.png');"></div>
+                </div>
+                <div class="project-item" data-image="Books">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Books.png');"></div>
+                </div>
+                 <div class="project-item" data-image="Italians">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Italians.png')"></div>
+                </div>
+                 <div class="project-item" data-image="Protect">
+                    <div class="project-image" style="background-image: url('images/Closet Final/Protect.png')"></div>
+                </div>
+            </div>
+
+            <div class="scroll-arrows">
+                <div class="scroll-line-container">
+                    <div class="scroll-line">
+                        <span class="scroll-arrow-left">▾</span>
+                        <span class="scroll-arrow-right">▾</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button class="random-image-button">SURPRISE ME</button>
+                <button class="see-all-button">VIEW ALL T-SHIRTS</button>
+            </div>
+            
+            <div class="instruction-box">
+                <h3>ABOUT</h3>
+                <p>Orginated in 2025, Graphic Laundry is an ongoing archival study of the power of expression through the graphic t-shirt. To submit images of tees, email <a href="mailto:graceantino23@gmail.com?subject=Graphic Laundry Submission" style="color: black; text-decoration: underline;">graceantino23@gmail.com</a>.</p>
+            </div>
+        </div>
+
+
+                <!-- Middle column with chronological dropdowns -->
+        <!-- Middle column with chronological dropdowns -->
+<div class="column middle-column">
+    <!-- Add this before the tag-filter div in the middle column -->
+    <div class="view-all-looks">
+        <button class="view-all-looks-button">VIEW ALL LOOKS</button>
+    </div>
+    <div class="tag-filter">
+        <button class="tag-button active" data-tag="all" data-scroll="all-section">ALL</button>
+        <button class="tag-button" data-tag="political" data-scroll="political-section">POLITICAL</button>
+        <button class="tag-button" data-tag="music" data-scroll="music-section">MUSIC</button>
+        <button class="tag-button" data-tag="statement" data-scroll="statement-section">SLOGAN</button>
+    </div>
+    <div class="looks-gallery">
+    <div class="looks-gallery-close">×</div>
+    <div class="looks-gallery-tags">
+        <button class="looks-tag-button active" data-tag="all">ALL</button>
+        <button class="looks-tag-button" data-tag="political">POLITICAL</button>
+        <button class="looks-tag-button" data-tag="music">MUSIC</button>
+        <button class="looks-tag-button" data-tag="statement">SLOGAN</button>
+    </div>
+    <div class="looks-grid">
+        <!-- Items will be added dynamically -->
+    </div>
+</div>
+    <div class="vertical-scroll-content">
+        <!-- 2025 -->
+         <div class="dropdown" data-image="JUSTIN" data-tags="music">
+            <div class="dropdown-header"> 
+                <span>BELIEVE TOUR, JUSTIN BIEBER, 2025</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/JB Believe.png" alt="JB Believe">
+                    <img src="images/T-Shirts on People/JB JB.webp" alt="JB JB" data-subtext="Pictured with wife Hailey Bieber.">
+                </div>
+            </div>
+        </div>
+        
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>BLACK HISTORY MONTH, ZOË KRAVITZ, 2025</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Zoe BHM.avif" alt="Zoe BHM">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header"> 
+                <span>FETISHETTE, GABRIETTE, 2025</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Gabriette.png" alt="Gabriette">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music"> 
+            <div class="dropdown-header">
+                <span>JAY Z, BEYONCÉ, 2025</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Beyonce Jay Z.webp" alt="Beyonce Jay Z" data-subtext="Worn during the 2025 Cowboy Carter Tour at MetLife Stadium, New Jersey.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Protect" data-tags="statement">
+            <div class="dropdown-header"> 
+                <span>PROTECT ME..., ROSALÍA, 2025</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Rosalia Protect.jpg" alt="ROSALIA PROTECT" data-subtext="On her way to the 2025 Met Gala.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="ProtectDolls" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>PROTECT THE DOLLS, VARIOUS, 2025</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Troye Dolls.webp" alt="Troye Dolls" data-subtext="Pictured on Troye Sivan during Coachella 2025 performance. Designed by Connor Ives.">
+                    <img src="images/T-Shirts on People/Pedro Dolls.webp" alt="Pedro Dolls" data-subtext="Pictured on Pedro Pascal. Designed by Connor Ives.">
+                    <img src="images/T-Shirts on People/Conner Dolls.webp" alt="Conner Dolls" data-subtext="Pictured on Connor Ives. Designed by Connor Ives.">
+                    <img src="images/T-Shirts on People/Addison Dolls.jpg" alt="Addison Dolls" data-subtext="Pictured on Addison Rae.Designed by Connor Ives.">
+                    <img src="images/T-Shirts on People/Tilda Dolls.webp" alt="Tilda Dolls" data-subtext="Pictured on Tilda Swilden. Designed by Connor Ives.">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2024 -->
+         <div class="dropdown" data-image="CultClassic" data-tags="statement">
+            <div class="dropdown-header">
+                <span>CULT CLASSIC, CHARLI XCX, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Charli Cult.jpg" alt="Charli Cult" data-subtext="Worn during 2024 Boiler Room set.">
+                    <img src="images/T-Shirts on People/Charli Cult.webp" alt="Charli Cult">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Girls Heart" data-tags="statement">
+            <div class="dropdown-header">
+                <span>GIRLS HEART MY SWAG, CHAPPELL ROAN, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Chappell Girls.webp" alt="Chappell Girls">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Pop" data-tags="statement">
+            <div class="dropdown-header">
+                <span>HATING POP MUSIC..., ADDISON RAE, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Addison pop.jpg" alt="Addison Pop">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Books" data-tags="statement">
+            <div class="dropdown-header">
+                <span>...I HAVE GREAT BOOKS, KAIA GERBER, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kaia Book.webp" alt="Josh I Told Ya">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="IToldYa" data-tags="statement">
+            <div class="dropdown-header">
+                <span>I TOLD YA, VARIOUS, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Josh I Told Ya.webp" alt="Josh I Told Ya" data-subtext="Pictured on Josh O'Connor in the movie Challengers.">
+                    <img src="images/T-Shirts on People/Jennifer Told Ya.webp" alt="Jennifer Told Ya" data-subtext="Pictured on Jennifer Lawrence.">
+                    <img src="images/T-Shirts on People/Zendaya Told Ya.webp" alt="Zendaya Told Ya" data-subtext="Pictured on Zendaya in the movie Challengers.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Retired" data-tags="statement">
+            <div class="dropdown-header">
+                <span>I'M RETIRED, RIHANNA, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Rihanna Retired 1.jpg" alt="Rihanna Retired 1">
+                    <img src="images/T-Shirts on People/Rihanna Retired.webp" alt="Rihanna Retired" data-subtext="Pictured with husband ASAP Rocky.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Gaga" data-tags="music">
+            <div class="dropdown-header">
+                <span>LADY FUCKING GAGA, ADDISON RAE, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Addison Gaga.jpg" alt="Addison Gaga">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="STATEMENT">
+            <div class="dropdown-header">
+                <span>LILY ROSE DEPP, 070 SHAKE, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Shake Lily.jpg" alt="Shake Lily">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Stormy" data-tags="political">
+            <div class="dropdown-header">
+                <span>STORMY DANIELS, EMILY RATAJKOWSKI, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Emily Stormy.webp" alt="Emily Stormy">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Star" data-tags="statement">
+            <div class="dropdown-header">
+                <span>PORNSTAR IN TRAINING, DOECHII, 2024</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Doechii Star.jpg" alt="DOECHII STAR">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="BeyonceProblem" data-tags="music">
+            <div class="dropdown-header">
+                <span>BEYONCÉ RENAISSANCE TOUR, JAY Z, 2023</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Jay Z Beyonce.png" alt="Jay Z Beyonce">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Compassionate" data-tags="statement">
+            <div class="dropdown-header">
+                <span>COMPASSIONATE, BELLA HADID, 2023</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Bella Compassionate 2.jpg" alt="Bella Compassionate">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Misfits" data-tags="music">
+            <div class="dropdown-header">
+                <span>MISFITS, BILLIE EILISH & PHOEBE BRIDGERS, 2023</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Billie Misfits.jpg" alt="Billie misfits">
+                </div>
+            </div>
+        </div>
+
+         <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>NEPO BABY, HAILEY BIEBER, 2023</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Hailey Nepo.jpg" alt="Hailey Nepo">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Vote" data-tags="political">
+            <div class="dropdown-header">
+                <span>VOTE, KATHARINE HAMNETT, 2023</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kath Vote.jpg" alt="Kath Vote">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>J'ADORE COWBOYS, KENDALL JENNER, 2022</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kendall Cowboys.webp" alt="Kendall Cowboys">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Statues" data-tags="statement">
+            <div class="dropdown-header">
+                <span>...STATUES OF CRITICS, CHARLI XCX, 2022</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Charli Statue.jpg" alt="Charli Statue">
+                </div>
+            </div>
+        </div>
+        
+        <div class="dropdown" data-tags="music">
+            <div class="dropdown-header">
+                <span>SPICE GIRLS, BILLIE EILISH, 2022</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Billie Spice.jpg" alt="Billie Spice">
+                </div>
+            </div>
+        </div>
+
+
+        <div class="dropdown" data-image="Think" data-tags="political">
+            <div class="dropdown-header">
+                <span>THINK WHILE IT'S STILL LEGAL, RIHANNA, 2021</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Rihanna Think.jpg" alt="rihanna Think">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music">
+            <div class="dropdown-header">
+                <span>BOB MARLEY, ZOË KRAVITZ, 2020</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Zoe Bob.jpg" alt="Zoe Bob" data-subtext="As seen in the TV show High Fidelty.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music">
+            <div class="dropdown-header">
+                <span>BEASTIE BOYS, KRISTEN STEWART, 2018</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kristen Beastie.jpeg" alt="Kristen Beastie">
+                    <img src="images/T-Shirts on People/Kristen Beastie 2.jpeg" alt="Kristen Beastie 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political">
+            <div class="dropdown-header">
+                <span>FEMINIST AF, DANNY DEVITO, 2018</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Danny Feminist.jpg" alt="Danny Feminist">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political">
+            <div class="dropdown-header">
+                <span>NO GUNS, ZOË KRAVITZ, 2018</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Zoe Gun.jpg" alt="Zoe Gun">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Skulls">
+            <div class="dropdown-header">
+                <span>SKULL PILE, TRAVIS SCOTT, 2018</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Travis Skull.jpg" alt="Travis Skull">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political">
+            <div class="dropdown-header">
+                <span>TIMES UP, JESSICA CHASTAIN, 2018</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Jessica Times Up.webp" alt="Jessica Times Up">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2017 -->
+         <div class="dropdown" data-image="Feminists" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>WE SHOULD ALL BE FEMINISTS, VARIOUS, 2017</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Rocky Feminists 2.jpg" alt="Rocky Feminists 2" data-subtext="Pictured on ASAP Rocky.">
+                    <img src="images/T-Shirts on People/Rihanna Feminist.webp" alt="Rihanna Feminist" data-subtext="Pictured on Rihanna.">
+                    <img src="images/T-Shirts on People/Jennifer Feminist.webp" alt="Jennifer Feminist" data-subtext="Pictured on Jennifer Lawrence.">
+                    <img src="images/T-Shirts on People/Jennifer Feminist 1.webp" alt="Jennifer Feminist 1" data-subtext="Pictured on Jennifer Lawrence.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Racist" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>WHY BE RACIST…, FRANK OCEAN, 2017</span> 
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Frank Quiet 3.jpeg" alt="Frank Quiet" data-subtext="Worn during 2017 Panorama Festival set.">
+                </div>
+            </div>
+        </div>
+
+
+        <div class="dropdown" data-image="Taylor" data-tags="music">
+            <div class="dropdown-header">
+                <span>DEMONIC TAYLOR SWIFT, PETE DAVIDSON, ~2014</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Pete Taylor.jpg" alt="Pete Taylor">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>RAISING HELL, LANA DEL REY, 2014</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Lana Hell.jpeg" alt="Lana Hell">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Twin" data-tags="music">
+            <div class="dropdown-header">
+                <span>TWIN PEAKS ROLLING STONE, LANA DEL REY, 2014</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Lana Twin.jpg" alt="Lana Twin">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="God" data-tags="political">
+            <div class="dropdown-header">
+                <span>I MET GOD..., CARA DELEVINGE, ~2013</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/CARA GOD.jpg" alt="CARA GOD">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Money ACDC" data-tags="music">
+            <div class="dropdown-header">
+                <span>MONEY TALKS AC/DC, RIHANNA, 2013</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/RIHANNA ACDC.jpg" alt="Rihanna ACDC">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music">
+            <div class="dropdown-header">
+                <span>YOUNG RIHANNA, RIHANNA, 2013</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Rihanna RIhanna.webp" alt="Rihanna Rihanna">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music">
+            <div class="dropdown-header">
+                <span>DIANA ROSS, ZOË KRAVITZ, 2009</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Zoe Diana.jpg" alt="Zoe Diana">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political">
+            <div class="dropdown-header">
+                <span>OBAMA FOR CHANGE, KIM KARDASHIAN, 2007</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kim Obama 2.webp" alt="Kim Obama 2">
+                    <img src="images/T-Shirts on People/Kim Obama 1.png" alt="Kim Obama 1">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political">
+            <div class="dropdown-header">
+                <span>OBAMA IS MY HOMEBOY, KIM KARDASHIAN, 2008</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kim Obama.jpg" alt="Kim Obama">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>VOTE FOR KIM, KARDASHIAN/JENNER FAMILY, 2008</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kardash 1.jpg" alt="Kardash 1">
+                    <img src="images/T-Shirts on People/Kardash 2.jpg" alt="Kardash 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Madonna" data-tags="statement">
+            <div class="dropdown-header">
+                <span>MADONNA FOR PRESIDENT, LISA RINA, 2005</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Lisa Madonna.jpg" alt="Lisa Madonna">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>BRUNETTES ARE SO HOT..., BRITNEY SPEARS, 2004</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Britney Brunettes.jpg" alt="Britney Brunettes">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political">
+            <div class="dropdown-header">
+                <span>FEDUP, ANNE HATHAWAY, 2004</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Anne Fed.jpg" alt="Anne Fed">
+                </div>
+            </div>
+        </div>
+        
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>I AM THE AMERICAN DREAM, BRITNEY SPEARS, 2004</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Britney Dream.jpg" alt="Britney Dream">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>I'M A VIRGIN, BRITNEY SPEARS, 2004</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Britney Virgin.jpg" alt="Britney Virgin">
+                </div>
+            </div>
+        </div>
+
+         <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>J'ADORE DIOR, MEGAN FOX 2004</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Megan Dior.jpg" alt="Megan Dior" data-subtext="As seen in the movie Confessions of a Teenage Drama Queen.">
+                    <img src="images/T-Shirts on People/Megan Dior 2.jpg" alt="Megan Dior 2" data-subtext="As seen in the movie Confessions of a Teenage Drama Queen.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>SAVE THE DRAMA..., JENNIFER ANISTON, 2004</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Jennifer Drama.jpg" alt="Jennifer" data-subtext="As Rachel in the TV show Friends.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political">
+            <div class="dropdown-header">
+                <span>CREATING A BRIGHT FUTURE..., KELIS, 2003</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kellis Future 2.jpg" alt="Kellis Future 2" data-subtext="Pictured on set for the music video for Milkshake.">
+                    <img src="images/T-Shirts on People/Kellis Future.jpg" alt="Kellis Future" data-subtext="Pictured on set for the music video for Milkshake.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>DON'T BE JEALOUS, PARIS HILTON, ~2003</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Paris Jealous.jpg" alt="Paris Jealous">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>MY BOYFRIEND IS OUT OF TOWN, DREW BARRYMORE, 2003</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Drew Boyfriend.jpg" alt="Drew Boyfriend">
+                </div>
+            </div>
+        </div> 
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>QUEEN OF THE UNIVERSE, PARIS HILTON, 2003</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Paris Queen.jpg" alt="Paris Queen">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>MOVE BITCH, BRITNEY SPEARS, ~2003</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Britney Move.jpg" alt="Britney Move">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>TOO PRETTY FOR A JOB, PARIS HILTON, ~2003</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Paris Pretty.jpg" alt="Paris Pretty">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <div class="dropdown-header">
+                <span>BETTY BOOP, KELLIS, 2002</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kellis Betty.jpg" alt="Kellis Betty">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Dump" data-tags="statement">
+            <div class="dropdown-header">
+                <span>DUMP HIM, BRITNEY SPEARS, 2002</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Britney Dump.jpg" alt="Britney Dump">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Irish" data-tags="statement">
+            <div class="dropdown-header">
+                <span>...LOVES AN IRISH GIRL, LAUREN GRAHAM, ~2002</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Gimore Irish.webp" alt="Gimore Irish" data-subtext="As seen as Lorelai Gilmore on the TV show Gilmore Girls.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement">
+            <div class="dropdown-header">
+                <span>GOT BLOW, PARIS HILTON, 2001</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Paris Blow.jpg" alt="Paris Blow">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="NY" data-tags="statement">
+            <div class="dropdown-header">
+                <span>I HEART NY, KELLIS, 2001</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kellis.jpg" alt="Kellis">
+                </div>
+            </div>
+        </div>
+
+         <div class="dropdown" data-image="JdoreDior" data-tags="statememt">
+            <div class="dropdown-header">
+                <span>J'ADORE DIOR, LUCY LIU, 2001</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Lucy Dior.webp" alt="Lucy Dior" data-subtext="As seen in Sex and the City Season 4." >
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music"> 
+            <div class="dropdown-header">
+                <span>JANET JACKSON, TYRESE GIBSON, 2001</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/TYrese Janet.jpg" alt="Tyrese Janet" data-subtext="Attending the “MTV Icon: Janet Jackson” showcase in California.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>I WON'T VOTE FOR A..., DREW BARRYMORE, 2000</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Drew Bush.jpg" alt="Drew Bush">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music"> 
+            <div class="dropdown-header">
+                <span>MADONNA, BRITNEY SPEARS, 2000</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Britney Madonna.jpg" alt="Britney Madonna">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="statement"> 
+            <div class="dropdown-header">
+                <span>"TELL ME EVERYTHING", KATE MOSS, 2000</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Kate Act.png" alt="Kate Act">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music"> 
+            <div class="dropdown-header">
+                <span>THE WHO TOUR 1982, PHARRELL, ~2000</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Pharrell Who.jpg" alt="Pharrell Who">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="music"> 
+            <div class="dropdown-header">
+                <span>ALICE COOPER, ANGELINA JOLIE, 1999</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Angelia Alice.jpg" alt="Angelia Alice">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>RECOVERING CATHOLIC, SINEAD O'CONNOR, 1992</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Sinead Catholic.jpg" alt="Sinead Catholic">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Jesus" data-tags="statement"> 
+            <div class="dropdown-header">
+                <span>JESUS IS COMING, SINEAD O'CONNOR, 1990</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/SINEAD JESUS.webp" alt="SINEAD JESUS">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>WEAR A CONDON, SINEAD O'CONNOR, ~1988</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Sinead Condom.webp" alt="Sinead Condom">
+                </div>
+            </div>
+        </div>
+        
+        <div class="dropdown" data-image="ActUp" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>SILENCE = DEATH, VARIOUS, 1987</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Act Up.avif" alt="Act Up" data-subtext="Steve Gendon, Mark Aurigemma, Douglas Montgomery, Charles Stinson, Frank O'Dowd, and Avram Finkelstein at an ACT UP protest in 1987.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Italians" data-tags="statement"> 
+            <div class="dropdown-header">
+                <span>ITALIANS DO IT BETTER, MADONNA, 1986</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Madonna Italians.jpg" alt="Madonna Italians" data-subtext="As seen in the music video for her song Papa Don't Preach.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>58% DON'T WANT PERSHING, MARGARET THATCHER, 1984</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Margaret Perishing.avif" alt="Margaret Perishing">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="WorkingClassHero" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>WORKING CLASS HERO, JOHN LENNON, 1977</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/John Working.webp" alt="John Working" data-subtext="Pictured with wife Yoko Ono and son.">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="Mick" data-tags="statement"> 
+            <div class="dropdown-header">
+                <span>WHO THE FUCK IS MICK JAGGER, KEITH RICHARDS, 1975</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Keith Jagger.jpg" alt="Keith Jagger">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-image="New York" data-tags="statement"> 
+            <div class="dropdown-header">
+                <span>NEW YORK CITY, JOHN LENNON, 1974</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/John NYC.avif" alt="John NYC">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>I AM A LESBIAN, LYN COOPER, 1973</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Lyn Lesbian.jpg" alt="LYN LESBIAN">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>BUTCH / FEM, UNKNOWN, UNKNOWN</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Butch Fem.jpg" alt="Butch Fem">
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" data-tags="political"> 
+            <div class="dropdown-header">
+                <span>LESBIANS ARE..., UNKNOWN, UNKNOWN</span>
+                <span class="dropdown-icon">▾</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="image-grid">
+                    <img src="images/T-Shirts on People/Lesbians Leader.webp" alt="Lesbians Leader">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Right column with auto-scrolling content -->
+       <div class="column right-column">
+    <div class="auto-scroll-content" id="autoScrollContent">
+        <div class="content-wrapper">
+            <div class="content-block" id="all-section">
+                <h2>THE HISTORY OF THE TSHIRT</h2>
+                <p>The t-shirt is arguably the most popular garment in the entire world. From humble beginnings as an undergarment worn by sailors in the early 1900s, to the global fashion phenomenon it is today, the t-shirt has a rich and fascinating history.</p>
+            </div>
+            <div class="content-block">
+                <h2>EARLY ORIGINS</h2>
+                <p>The modern t-shirt evolved from undergarments used in the 19th century. The one-piece union suit was cut into separate top and bottom garments, with the top long enough to tuck under the waistband.</p>
+                <p>These were first issued by the U.S. Navy around 1913, and would later be standard issue for all ranks in both the Navy and the Marine Corps.</p>
+            </div>
+            <div class="content-block">
+                <h2>RISE TO POPULARITY</h2>
+                <p>The t-shirt's rise to popularity began during World War II when the U.S. Navy and Army began issuing them as standard undershirts. Returning veterans continued wearing their undershirts as casual outerwear.</p>
+                <p>The term "t-shirt" became part of American English by the 1920s and was included in the Merriam-Webster Dictionary by 1949.</p>
+            </div>
+            <div class="content-block">
+                <h2>CULTURAL IMPACT</h2>
+                <p>The t-shirt gained iconic status through cultural influencers like Marlon Brando in "A Streetcar Named Desire" (1951) and James Dean in "Rebel Without a Cause" (1955).</p>
+                <p>By the 1960s, the t-shirt had become a means of self-expression, featuring everything from tie-dye and screen printing to anti-war slogans and band logos.</p>
+            </div>
+            <div class="content-block" id="political-section">
+                <h2>POLITICAL IMPACT</h2>
+                <p>The t-shirt emerged as a powerful tool for political activism during the Civil Rights Movement of the 1960s, when protesters used simple slogans and graphics to amplify their messages. This tradition of wearable protest continued through movements like ACT UP in the 1980s and persists today.</p>
+                <p>From presidential campaigns to grassroots movements, the t-shirt has proven to be one of the most democratic and accessible forms of political expression, allowing individuals to literally wear their beliefs on their sleeves.</p>
+            </div>
+            <div class="content-block" id="music-section">
+                <h2>MUSIC MERCHANDISE</h2>
+                <p>Band t-shirts became a cultural phenomenon in the 1960s when The Beatles pioneered music merchandising. By the 1970s, with the invention of the Dual Rotating Printing Press, band tees became both a crucial revenue stream for musicians and a way for fans to show allegiance to their favorite artists.</p>
+                <p>From vintage concert shirts now considered collector's items to modern artists creating entire fashion lines around their tours, music merchandise has evolved from simple promotional material to a significant part of popular fashion and music industry revenue.</p>
+            </div>
+            <div class="content-block" id="statement-section">
+                <h2>SLOGAN TEES</h2>
+                <p>From Katharine Hamnett's bold political statements of the 1980s to Paris Hilton's Y2K-era "That's Hot" shirts, slogan tees have served as both cultural commentary and personal expression. These text-based designs range from witty one-liners to powerful calls for social change.</p>
+                <p>The rise of social media has given slogan tees new relevance, as their easily readable messages translate perfectly to viral moments of self expression. Whether serious or playful, these shirts continue to act as walking billboards for the wearer's personality, beliefs, or sense of humor.</p>
+            </div>
+            <div class="content-block">
+                <h2>MODERN ERA</h2>
+                <p>Today, the t-shirt is both a basic wardrobe staple and a canvas for artistic and personal expression. From high fashion to everyday wear, it continues to evolve while maintaining its simple, classic appeal.</p>
+                <p>The garment has become a global phenomenon, with the custom t-shirt market alone valued at billions of dollars annually.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Popup Gallery -->
+    <div class="popup-gallery">
+        <div class="popup-close">×</div>
+        <div class="popup-grid">
+            <!-- Images will be added here dynamically -->
+        </div>
+        <button class="back-to-top-button">BACK TO TOP</button>
+    </div>
+
+    <!-- Image Popup -->
+    <div class="image-popup">
+        <div class="image-popup-close">×</div>
+        <img src="" alt="Enlarged image">
+    </div>
+
+    <div class="looks-gallery">
+        <div class="looks-gallery-close">×</div>
+        <div class="looks-gallery-tags">
+            <button class="looks-tag-button active" data-tag="all">ALL</button>
+            <button class="looks-tag-button" data-tag="political">POLITICAL</button>
+            <button class="looks-tag-button" data-tag="music">MUSIC</button>
+            <button class="looks-tag-button" data-tag="statement">SLOGAN</button>
+        </div>
+        <div class="looks-grid">
+            <!-- Items will be added dynamically -->
+        </div>
+        <button class="back-to-top-button">BACK TO TOP</button>
+    </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const scrollContent = document.querySelector('.horizontal-scroll-content');
+    const itemWidth = document.querySelector('.project-item').offsetWidth + 20;
+    const dropdowns = document.querySelectorAll('.dropdown');
+    const seeAllButton = document.querySelector('.see-all-button');
+    const randomButton = document.querySelector('.random-image-button');
+    const popupGallery = document.querySelector('.popup-gallery');
+    const popupClose = document.querySelector('.popup-close');
+    const popupGrid = document.querySelector('.popup-grid');
+    const imagePopup = document.querySelector('.image-popup');
+    const imagePopupImg = imagePopup.querySelector('img');
+    const imagePopupClose = document.querySelector('.image-popup-close');
+    const rightColumn = document.querySelector('.right-column');
+    const autoScrollContent = rightColumn.querySelector('.auto-scroll-content');
+    const tagButtons = document.querySelectorAll('.tag-button');
+    const allDropdowns = document.querySelectorAll('.dropdown');
+    const contentWrapper = document.querySelector('.content-wrapper');
+    const viewAllLooksButton = document.querySelector('.view-all-looks-button');
+    const looksGallery = document.querySelector('.looks-gallery');
+    const looksGalleryClose = document.querySelector('.looks-gallery-close');
+    const looksGrid = document.querySelector('.looks-grid');
+    const backToTopButtons = document.querySelectorAll('.back-to-top-button');
+
+    // Setup Infinite Horizontal Scroll
+    function setupInfiniteHorizontalScroll() {
+        const items = Array.from(scrollContent.querySelectorAll('.project-item'));
+        const itemWidth = items[0].offsetWidth;
+        const totalWidth = items.length * itemWidth;
+        items.forEach(item => {
+            const clone = item.cloneNode(true);
+            scrollContent.appendChild(clone);
+        });
+        scrollContent.addEventListener('scroll', () => {
+            if (scrollContent.scrollLeft >= totalWidth) {
+                scrollContent.scrollLeft = 1;
+            } else if (scrollContent.scrollLeft <= 0) {
+                scrollContent.scrollLeft = totalWidth - 1;
+            }
+        });
+    }
+
+    // Add scroll arrow event listeners
+    document.querySelector('.scroll-arrow-left').addEventListener('click', () => {
+        scrollContent.scrollBy({
+            left: -600,
+            behavior: 'smooth'
+        });
+    });
+    document.querySelector('.scroll-arrow-right').addEventListener('click', () => {
+        scrollContent.scrollBy({
+            left: 600,
+            behavior: 'smooth'
+        });
+    });
+
+    // Back to Top functionality
+    backToTopButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const gallery = button.closest('.popup-gallery, .looks-gallery');
+            if (gallery) {
+                gallery.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // State
+    let isScrolling = true;
+    let lastTime = 0;
+    let lastScrollTop = 0;
+    const fps = 60;
+    const interval = 1000 / fps;
+    const scrollSpeed = 0.5;
+
+    // Function to populate looks gallery
+    function populateLooksGallery() {
+    looksGrid.innerHTML = '';
+    
+    // Remove existing back to top button if it exists
+    const existingButton = looksGallery.querySelector('.back-to-top-button');
+    if (existingButton) {
+        existingButton.remove();
+    }
+    
+    // Create new back to top button
+    const backToTopButton = document.createElement('button');
+    backToTopButton.className = 'back-to-top-button';
+    backToTopButton.textContent = 'BACK TO TOP';
+    backToTopButton.addEventListener('click', () => {
+        looksGallery.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    looksGallery.appendChild(backToTopButton);
+
+    // Add scroll event listener for tag buttons visibility
+    const tagsContainer = looksGallery.querySelector('.looks-gallery-tags');
+    
+    looksGallery.addEventListener('scroll', () => {
+        if (looksGallery.scrollTop > 10) {
+            tagsContainer.classList.add('hidden');
+        } else {
+            tagsContainer.classList.remove('hidden');
+        }
+    });
+    
+    const dropdowns = document.querySelectorAll('.dropdown');
+    
+    // Store all items to be filtered
+    const allItems = [];
+    
+    dropdowns.forEach(dropdown => {
+        const header = dropdown.querySelector('.dropdown-header span').textContent;
+        const images = dropdown.querySelectorAll('.image-grid img');
+        const imageId = dropdown.dataset.image;
+        const tags = dropdown.dataset.tags ? dropdown.dataset.tags.split(',') : [];
+        
+        images.forEach(img => {
+            const lookItem = document.createElement('div');
+            lookItem.className = 'look-item';
+            lookItem.dataset.tags = tags.join(',');
+            
+            const newImg = document.createElement('img');
+            newImg.src = img.src;
+            newImg.alt = img.alt;
+            newImg.dataset.subtext = img.dataset.subtext;
+            newImg.dataset.imageId = imageId;
+            
+            const title = document.createElement('h3');
+            title.textContent = header;
+            
+            lookItem.appendChild(title);
+            lookItem.appendChild(newImg);
+            
+            newImg.addEventListener('click', function() {
+                looksGallery.classList.remove('active');
+                document.body.style.overflow = '';
+
+                // Switch to the appropriate tag
+                if (tags.length > 0) {
+                    const firstTag = tags[0].toLowerCase();
+                    const tagButton = document.querySelector(`.tag-button[data-tag="${firstTag}"]`);
+                    if (tagButton) {
+                        tagButton.click(); // This will handle the tag switching
+                    } else {
+                        // If no matching tag found, switch to 'all'
+                        const allButton = document.querySelector('.tag-button[data-tag="all"]');
+                        allButton.click();
+                    }
+                }
+
+                // Open the dropdown
+                dropdowns.forEach(d => d.classList.remove('active'));
+                dropdown.classList.add('active');
+
+                const middleColumn = document.querySelector('.middle-column');
+                const verticalScrollContent = middleColumn.querySelector('.vertical-scroll-content');
+                const dropdownTop = dropdown.offsetTop - verticalScrollContent.offsetTop;
+                verticalScrollContent.scrollTo({
+                    top: dropdownTop,
+                    behavior: 'smooth'
+                });
+
+                if (this.dataset.imageId) {
+                    scrollToImage(this.dataset.imageId);
+                }
+            });
+            
+            allItems.push(lookItem);
+        });
+    });
+
+    // Add all items to grid initially
+    allItems.forEach(item => looksGrid.appendChild(item));
+
+    // Add click handlers for look gallery tag buttons
+    const looksTagButtons = document.querySelectorAll('.looks-tag-button');
+    looksTagButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Update active state of buttons
+            looksTagButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const selectedTag = button.dataset.tag;
+            
+            // Filter items
+            allItems.forEach(item => {
+                const itemTags = item.dataset.tags ? item.dataset.tags.split(',') : [];
+                if (selectedTag === 'all' || itemTags.includes(selectedTag.toLowerCase())) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Scroll to top when switching tags
+            looksGallery.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    });
+}
+
+
+
+
+
+
+    
+    // Function to populate popup gallery
+    function populatePopupGallery() {
+        const images = document.querySelectorAll('.horizontal-scroll-content .project-image');
+        const uniqueImages = Array.from(images).slice(0, images.length / 2);
+        popupGrid.innerHTML = '';
+        uniqueImages.forEach((img, index) => {
+            const style = window.getComputedStyle(img);
+            const url = style.backgroundImage.slice(4, -1).replace(/"/g, "");
+            const newImg = document.createElement('img');
+            newImg.src = url;
+            newImg.dataset.index = index;
+            
+            const projectItem = img.closest('.project-item');
+            const imageId = projectItem ? projectItem.dataset.image : null;
+            
+            newImg.addEventListener('click', () => {
+                popupGallery.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                const projectItems = document.querySelectorAll('.project-item');
+                if (projectItems[index]) {
+                    const containerWidth = scrollContent.clientWidth;
+                    const imageWidth = projectItems[index].offsetWidth;
+                    const targetLeft = projectItems[index].offsetLeft;
+                    const scrollPosition = targetLeft - (containerWidth - imageWidth) / 2;
+                    scrollContent.scrollTo({
+                        left: scrollPosition,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                if (imageId) {
+                    const dropdown = document.querySelector(`.dropdown[data-image="${imageId}"]`);
+                    if (dropdown) {
+                        dropdowns.forEach(d => d.classList.remove('active'));
+                        dropdown.classList.add('active');
+                        const middleColumn = document.querySelector('.middle-column');
+                        const verticalScrollContent = middleColumn.querySelector('.vertical-scroll-content');
+                        const dropdownTop = dropdown.offsetTop - verticalScrollContent.offsetTop;
+                        verticalScrollContent.scrollTo({
+                            top: dropdownTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+            popupGrid.appendChild(newImg);
+        });
+    }
+
+    // Handle infinite scroll behavior for right column
+    function handleInfiniteScroll() {
+        const contentSetHeight = contentWrapper.scrollHeight / 3;
+        autoScrollContent.addEventListener('scroll', () => {
+            if (autoScrollContent.scrollTop >= contentSetHeight * 2) {
+                autoScrollContent.scrollTop = contentSetHeight;
+            } else if (autoScrollContent.scrollTop <= 0) {
+                autoScrollContent.scrollTop = contentSetHeight;
+            }
+        });
+    }
+
+    // Duplicate content for infinite scroll
+    function duplicateContent() {
+        const originalContent = contentWrapper.innerHTML;
+        contentWrapper.innerHTML = originalContent + originalContent + originalContent;
+    }
+
+    // Update IDs in duplicated content
+    function updateDuplicateIds() {
+        const sections = contentWrapper.children;
+        let counter = 0;
+        Array.from(sections).forEach((section, index) => {
+            if (section.id) {
+                if (counter > 0) {
+                    section.id = `${section.id}-${counter}`;
+                }
+                counter++;
+            }
+        });
+    }
+
+    // Initialize infinite scroll content
+    duplicateContent();
+    updateDuplicateIds();
+    handleInfiniteScroll();
+    setupInfiniteHorizontalScroll();
+
+    // Add hover handling for right column
+    autoScrollContent.addEventListener('mouseenter', () => {
+        isScrolling = false;
+    });
+    autoScrollContent.addEventListener('mouseleave', () => {
+        isScrolling = true;
+    });
+
+    // Tag Filtering Function
+    function filterByTag(tag) {
+        // Close all dropdowns first
+        dropdowns.forEach(dropdown => {
+            dropdown.classList.remove('active');
+        });
+
+        tagButtons.forEach(button => {
+            button.classList.toggle('active', button.dataset.tag === tag);
+        });
+        allDropdowns.forEach(dropdown => {
+            const tags = (dropdown.dataset.tags || '').split(',');
+            if (tag === 'all' || tags.includes(tag.toLowerCase())) {
+                dropdown.classList.add('visible');
+            } else {
+                dropdown.classList.remove('visible');
+            }
+        });
+    }
+
+    // Gallery Navigation Functions
+    function scrollToImage(imageId) {
+        const targetImage = document.querySelector(`.project-item[data-image="${imageId}"]`);
+        if (targetImage) {
+            const containerWidth = scrollContent.clientWidth;
+            const imageWidth = targetImage.offsetWidth;
+            const targetLeft = targetImage.offsetLeft;
+            const scrollPosition = targetLeft - (containerWidth - imageWidth) / 2;
+            scrollContent.scrollTo({
+                left: scrollPosition,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    function selectRandomImage() {
+        const projectItems = document.querySelectorAll('.project-item');
+        const originalItemCount = projectItems.length / 2;
+        const randomIndex = Math.floor(Math.random() * originalItemCount);
+        const randomItem = projectItems[randomIndex];
+        
+        // Scroll to the random image
+        const containerWidth = scrollContent.clientWidth;
+        const imageWidth = randomItem.offsetWidth;
+        const targetLeft = randomItem.offsetLeft;
+        const scrollPosition = targetLeft - (containerWidth - imageWidth) / 2;
+        scrollContent.scrollTo({
+            left: scrollPosition,
+            behavior: 'smooth'
+        });
+
+        // Check if the random image has a corresponding dropdown
+        const imageId = randomItem.dataset.image;
+        if (imageId) {
+            const dropdown = document.querySelector(`.dropdown[data-image="${imageId}"]`);
+            if (dropdown) {
+                // Get the tags of the dropdown
+                const dropdownTags = dropdown.dataset.tags;
+                
+                // Switch to 'all' or the appropriate tag
+                if (dropdownTags) {
+                    // Find the first tag from the dropdown's tags
+                    const firstTag = dropdownTags.split(',')[0].toLowerCase();
+                    
+                    // Find and click the corresponding tag button
+                    const tagButton = document.querySelector(`.tag-button[data-tag="${firstTag}"]`);
+                    if (tagButton) {
+                        tagButton.click();
+                    } else {
+                        // If no matching tag found, switch to 'all'
+                        const allButton = document.querySelector('.tag-button[data-tag="all"]');
+                        allButton.click();
+                    }
+                } else {
+                    // If no tags, switch to 'all'
+                    const allButton = document.querySelector('.tag-button[data-tag="all"]');
+                    allButton.click();
+                }
+
+                // Close any open dropdowns
+                dropdowns.forEach(d => d.classList.remove('active'));
+                
+                // Open this dropdown
+                dropdown.classList.add('active');
+                
+                // Scroll the dropdown into view
+                const middleColumn = document.querySelector('.middle-column');
+                const verticalScrollContent = middleColumn.querySelector('.vertical-scroll-content');
+                const dropdownTop = dropdown.offsetTop - verticalScrollContent.offsetTop;
+                verticalScrollContent.scrollTo({
+                    top: dropdownTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    }
+
+    // Auto Scroll Function for right column
+    function autoScroll(currentTime) {
+        if (!lastTime) lastTime = currentTime;
+        const deltaTime = currentTime - lastTime;
+        if (deltaTime > interval) {
+            if (isScrolling && autoScrollContent) {
+                const contentSetHeight = contentWrapper.scrollHeight / 3;
+                autoScrollContent.scrollTop += scrollSpeed;
+                if (autoScrollContent.scrollTop >= contentSetHeight * 2) {
+                    autoScrollContent.scrollTop = contentSetHeight;
+                } else if (autoScrollContent.scrollTop <= 0) {
+                    autoScrollContent.scrollTop = contentSetHeight;
+                }
+            }
+            lastTime = currentTime;
+        }
+        requestAnimationFrame(autoScroll);
+    }
+
+    // Event Listeners
+    // Event Listeners
+    viewAllLooksButton.addEventListener('click', () => {
+        populateLooksGallery();
+        looksGallery.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Reset scroll position to top
+        looksGallery.scrollTo({
+            top: 0,
+            behavior: 'instant' // Use 'instant' instead of 'smooth' for immediate scroll
+        });
+        
+        // Reset to 'ALL' tag if you want
+        const allTagButton = looksGallery.querySelector('.looks-tag-button[data-tag="all"]');
+        if (allTagButton) {
+            allTagButton.click();
+        }
+    });
+
+
+    looksGalleryClose.addEventListener('click', () => {
+        looksGallery.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    // Tag button event listeners
+    tagButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Close all dropdowns
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+
+            // Filter by tag
+            filterByTag(button.dataset.tag);
+
+            // Scroll to top of middle column
+            const verticalScrollContent = document.querySelector('.middle-column .vertical-scroll-content');
+            verticalScrollContent.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            // Handle right column scrolling if needed
+            const sectionId = button.dataset.scroll;
+            if (sectionId) {
+                const sections = document.querySelectorAll(`#${sectionId}, [id^="${sectionId}-"]`);
+                if (sections.length > 0) {
+                    const targetSection = sections[1] || sections[0];
+                    isScrolling = false;
+                    autoScrollContent.scrollTo({
+                        top: targetSection.offsetTop,
+                        behavior: 'smooth'
+                    });
+                    setTimeout(() => {
+                        isScrolling = true;
+                    }, 1000);
+                }
+            }
+        });
+    });
+
+    // Dropdown Events
+    dropdowns.forEach(dropdown => {
+        const header = dropdown.querySelector('.dropdown-header');
+        header.addEventListener('click', function() {
+            dropdown.classList.toggle('active');
+            dropdowns.forEach(otherDropdown => {
+                if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                    otherDropdown.classList.remove('active');
+                }
+            });
+            if (dropdown.classList.contains('active')) {
+                const middleColumn = document.querySelector('.middle-column');
+                const verticalScrollContent = middleColumn.querySelector('.vertical-scroll-content');
+                const dropdownTop = dropdown.offsetTop - verticalScrollContent.offsetTop;
+                verticalScrollContent.scrollTo({
+                    top: dropdownTop,
+                    behavior: 'smooth'
+                });
+                const imageId = dropdown.dataset.image;
+                if (imageId) {
+                    scrollToImage(imageId);
+                }
+            }
+        });
+    });
+
+    // Button Events
+    randomButton.addEventListener('click', selectRandomImage);
+    seeAllButton.addEventListener('click', () => {
+        populatePopupGallery();
+        popupGallery.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    // Popup Events
+    popupClose.addEventListener('click', () => {
+        popupGallery.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    document.querySelectorAll('.dropdown-content img').forEach(img => {
+        img.addEventListener('click', function(e) {
+            e.stopPropagation();
+            imagePopupImg.src = this.src;
+            
+            const existingSubtext = imagePopup.querySelector('.image-popup-subtext');
+            if (existingSubtext) {
+                existingSubtext.remove();
+            }
+            
+            const subtext = this.dataset.subtext;
+            if (subtext) {
+                const subtextElement = document.createElement('p');
+                subtextElement.className = 'image-popup-subtext';
+                subtextElement.textContent = subtext;
+                imagePopup.appendChild(subtextElement);
+            }
+            
+            imagePopup.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    imagePopupClose.addEventListener('click', () => {
+        imagePopup.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    // Initialize
+    filterByTag('all');
+    const contentSetHeight = contentWrapper.scrollHeight / 3;
+    autoScrollContent.scrollTop = contentSetHeight;
+    requestAnimationFrame(autoScroll);
+
+    // Cleanup
+    window.addEventListener('beforeunload', () => {
+        isScrolling = false;
+        clearTimeout(autoScrollContent.scrollTimeout);
+    });
+});
+</script>
+</body>
+</html>
